@@ -6,8 +6,8 @@
   NODE_VERSION = "20"
 
 [context.production.environment]
-  VITE_SUPABASE_URL = "https://lwiazqxpaqujvuvmghvq.supabase.co"
-  VITE_SUPABASE_PUBLISHABLE_KEY = "sb_publishable_YWdMMM40PFhKS5GLmMGqAQ_a9IdhfHJ"
+  VITE_SUPABASE_URL = "https://nuinvizzhslqgclqdtuh.supabase.co"
+  VITE_SUPABASE_PUBLISHABLE_KEY = "sb_publishable_ajbEZgQCwf0eyXXSp7tM9A_zvG2wALl"
 
 [context.deploy-preview]
   command = "npm run build:staging"
