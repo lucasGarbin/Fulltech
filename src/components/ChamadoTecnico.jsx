@@ -53,8 +53,45 @@ export default function ChamadoTecnico() {
             <h3>Canais de atendimento</h3>
             <p>Prefere falar diretamente com a equipe? Estamos disponíveis pelos canais abaixo, no horário comercial.</p>
             <div className="info-block"><PhoneIcon size={18} /><span><b>Telefone / Whatsapp</b><span>{COMPANY.phone}</span></span></div>
-            <div className="info-block"><MailIcon size={18} /><span><b>E-mail</b><span>{COMPANY.email}</span></span></div>
+            <div className="info-block"><MailIcon size={18} /><span><b>E-mail</b><span>suporte@fulltechequipamentos.com.br</span></span></div>
             <div className="info-block"><ClockIcon size={18} /><span><b>Horário do suporte</b><span>{COMPANY.hoursSupport}</span></span></div>
+            
+            {/* Botão de Consulta de Garantia */}
+            <div style={{ marginTop: 32, paddingTop: 24, borderTop: "1px solid var(--dark-line)" }}>
+              <div style={{ 
+                background: "rgba(232, 73, 15, 0.08)", 
+                border: "1px solid rgba(232, 73, 15, 0.3)",
+                borderRadius: "var(--radius)",
+                padding: "20px",
+                marginBottom: 16
+              }}>
+                <h4 style={{ 
+                  fontSize: 13,
+                  fontWeight: 700,
+                  letterSpacing: ".08em",
+                  textTransform: "uppercase",
+                  color: "var(--accent)",
+                  marginBottom: 10
+                }}>CONSULTA DE GARANTIA</h4>
+                <p style={{ 
+                  fontSize: 13,
+                  lineHeight: 1.6,
+                  color: "var(--text-invert-muted)",
+                  marginBottom: 0
+                }}>
+                  Verifique se o seu produto ainda está dentro do prazo de cobertura
+                  antes de registrar a ocorrência. Tenha o número de série (conjunto
+                  de 6 números Ex.: 012345).
+                </p>
+              </div>
+              <a 
+                href="/#/consulta-garantia" 
+                className="btn btn--accent" 
+                style={{ width: "100%", justifyContent: "center" }}
+              >
+                CONSULTAR GARANTIA
+              </a>
+            </div>
           </div>
 
           <div className="form-panel">

@@ -497,3 +497,307 @@ button.catalog-cat__link{background:none;border:0;padding:0;cursor:pointer;align
 .adm .field-error{color:#b3564a}
 .adm .field input.invalid{border-color:#b3564a}
 @media (max-width:640px){.catalog-item{flex-direction:column;align-items:flex-start}}
+
+/* ========================================
+   CONSULTA DE GARANTIA PÚBLICA
+   ======================================== */
+.warranty-public-page{background:var(--dark);min-height:calc(100vh - 76px)}
+.warranty-breadcrumb{border-bottom:1px solid var(--dark-line);padding:20px 0 12px}
+.warranty-public-header{text-align:center;margin-bottom:28px}
+.warranty-contact-bar{display:flex;align-items:center;justify-content:center;gap:0;padding:16px 0 32px;border-bottom:1px solid var(--dark-line);margin-bottom:48px;flex-wrap:wrap}
+.contact-item{display:inline-flex;align-items:baseline;gap:6px}
+
+/* Card de Busca */
+.warranty-search-card{max-width:800px;margin:0 auto 48px;background:rgba(255,255,255,.04);border:1px solid rgba(232,73,15,.4);border-radius:var(--radius);padding:clamp(32px,4vw,48px)}
+.warranty-search-input-group{display:flex;align-items:center;background:var(--card);border:2px solid var(--line);border-radius:var(--radius);padding:0 18px;transition:border-color .2s}
+.warranty-search-input-group:focus-within{border-color:var(--accent)}
+.warranty-access-code{display:block;width:100%;background:var(--card);border:2px solid var(--line);border-radius:var(--radius);padding:14px 16px;font:600 16px var(--font-mono);letter-spacing:.08em;color:var(--ink);transition:border-color .2s}
+.warranty-access-code:focus{outline:none;border-color:var(--accent)}
+.warranty-access-code-help{font-size:12px;color:var(--text-invert-muted);margin-top:8px}
+
+/* Resultado */
+.warranty-result-public{max-width:1200px;margin:0 auto}
+.warranty-result-cols{display:grid;grid-template-columns:1fr 1.5fr;gap:24px;margin-bottom:40px}
+
+/* Coluna de Status */
+.warranty-status-col{background:rgba(255,255,255,.04);border:1px solid var(--dark-line);border-radius:var(--radius);padding:clamp(24px,3vw,32px)}
+.status-section-header{display:flex;align-items:center;gap:10px;font:700 11px var(--font-mono);letter-spacing:.12em;text-transform:uppercase;color:var(--text-invert-muted);padding-bottom:16px;border-bottom:1px solid var(--dark-line);margin-bottom:24px}
+.info-block{margin-bottom:28px}
+.info-block:last-child{margin-bottom:0}
+.warranty-status-col .info-block--remaining{flex-direction:column;align-items:center;text-align:center}
+.warranty-status-col .info-block--remaining>div{width:100%;max-width:300px}
+.info-label{display:block;font:600 11px var(--font-mono);letter-spacing:.08em;text-transform:uppercase;color:var(--text-invert-muted);margin-bottom:10px}
+.info-value{display:block;font:600 15px var(--font-sans);color:var(--text-invert);line-height:1.6}
+
+/* Status Badges */
+.status-badge-active,.status-badge-expired{display:flex;align-items:center;justify-content:center;gap:8px;padding:14px 20px;color:#fff;border-radius:var(--radius);font:700 13px var(--font-mono);letter-spacing:.08em;text-align:center;margin-top:12px}
+.warranty-status-col .info-block--remaining .status-badge-active,.warranty-status-col .info-block--remaining .status-badge-expired{width:100%}
+.status-badge-active{background:#10b981}
+.status-badge-expired{background:#dc2626}
+
+/* Countdown */
+.countdown-bar-wrapper{margin:16px 0}
+.countdown-text{display:block;font:700 11.5px var(--font-mono);letter-spacing:.06em;color:var(--text-invert);text-align:center;margin-bottom:12px}
+.progress-bar-wrapper{height:8px;background:rgba(255,255,255,.1);border-radius:99px;overflow:hidden;margin-bottom:10px}
+.progress-bar-fill{height:100%;background:linear-gradient(90deg,#10b981,#059669);border-radius:99px;transition:width .3s}
+.countdown-subtext{display:block;font-size:12.5px;color:var(--text-invert-muted);text-align:center;line-height:1.6}
+.revision-note{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px;margin-top:16px}
+.revision-note__unit{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:5px;min-width:0;overflow:hidden;padding:10px 4px;border:1px solid rgba(52,211,153,.3);border-radius:4px;background:rgba(16,185,129,.08)}
+.revision-note__unit strong{font:700 clamp(16px,1.5vw,22px)/1 var(--font-mono);color:#34d399;white-space:nowrap}
+.revision-note__unit span{font:500 9px var(--font-mono);letter-spacing:.04em;text-transform:uppercase;color:var(--text-invert-muted);white-space:nowrap}
+
+/* Coluna de Componentes */
+.warranty-components-col{background:rgba(255,255,255,.04);border:1px solid var(--dark-line);border-radius:var(--radius);padding:clamp(24px,3vw,32px)}
+.components-section-header{display:flex;align-items:center;gap:10px;font:700 11px var(--font-mono);letter-spacing:.12em;text-transform:uppercase;color:var(--text-invert-muted);padding-bottom:16px;border-bottom:1px solid var(--dark-line);margin-bottom:12px}
+.components-subtitle{font-size:12px;color:var(--text-invert-muted);margin-bottom:20px}
+.components-list-public{display:flex;flex-direction:column;gap:12px}
+
+/* Item de Componente */
+.component-item-public{display:flex;align-items:center;gap:14px;background:rgba(255,255,255,.03);border:1px solid var(--dark-line);border-radius:var(--radius);padding:14px 16px;transition:background .15s}
+.component-item-public:hover{background:rgba(255,255,255,.05)}
+.component-icon-public{width:44px;height:44px;display:flex;align-items:center;justify-content:center;background:rgba(255,255,255,.08);border-radius:var(--radius);flex-shrink:0;color:var(--text-invert-muted)}
+.component-details-public{flex:1;min-width:0}
+.component-name-public{display:block;font:600 14.5px var(--font-sans);color:var(--text-invert);margin-bottom:4px}
+.component-serial-public{display:block;font:600 11px var(--font-mono);letter-spacing:.05em;color:var(--text-invert-muted)}
+.component-status-public{flex-shrink:0}
+.warranty-search-input-group>span{display:flex;align-items:center;gap:6px}
+.status-tag-active,.status-tag-expired{display:inline-flex;align-items:center;justify-content:center;gap:6px;font:600 11px var(--font-mono);letter-spacing:.06em;padding:6px 12px;border-radius:4px;white-space:nowrap}
+.status-tag-active{color:#10b981;background:rgba(16,185,129,.12);border:1px solid rgba(16,185,129,.3)}
+.status-tag-expired{color:#dc2626;background:rgba(220,38,38,.12);border:1px solid rgba(220,38,38,.3)}
+
+/* Footer do Resultado */
+.warranty-result-footer{text-align:center;padding:28px;background:rgba(255,255,255,.03);border:1px solid var(--dark-line);border-radius:var(--radius)}
+
+/* Responsivo */
+@media (max-width:900px){
+  .warranty-result-cols{grid-template-columns:1fr}
+  .warranty-contact-bar span:nth-child(2){display:none}
+}
+@media (max-width:640px){
+  .component-item-public{flex-wrap:wrap}
+  .component-status-public{width:100%;margin-top:8px}
+  .status-tag-active,.status-tag-expired{width:100%;text-align:center}
+  .revision-note{gap:6px}
+}
+
+/* ========================================
+   ADMIN GARANTIAS
+   ======================================== */
+
+@media (max-width:900px){
+      .component-row button{margin-top:0 !important}
+}
+
+/* ========================================
+   CANAL DE INTEGRIDADE E DENÚNCIAS
+   ======================================== */
+.integrity-channel{
+  margin-top:clamp(56px,7vw,88px);
+  padding:clamp(40px,5vw,56px) clamp(32px,5vw,48px);
+  background:var(--card);
+  border:1px solid var(--line);
+  border-radius:var(--radius);
+  text-align:center;
+  max-width:900px;
+  margin-left:auto;
+  margin-right:auto;
+}
+.integrity-title{
+  font-size:clamp(22px,2.8vw,28px);
+  font-weight:800;
+  letter-spacing:-.01em;
+  color:var(--ink);
+  margin-bottom:clamp(24px,3vw,32px);
+}
+.integrity-content{
+  max-width:720px;
+  margin:0 auto clamp(32px,4vw,40px);
+}
+.integrity-content p{
+  font-size:14.5px;
+  line-height:1.75;
+  color:var(--text);
+  margin-bottom:18px;
+  text-align:left;
+}
+.integrity-content p:last-child{margin-bottom:0}
+.integrity-action{margin-top:clamp(32px,4vw,40px)}
+.btn-report{
+  display:inline-flex;
+  align-items:center;
+  gap:10px;
+  padding:16px 32px;
+  font:700 13px var(--font-mono);
+  letter-spacing:.12em;
+  text-transform:uppercase;
+  background:#dc2626;
+  color:#fff;
+  border:1px solid #dc2626;
+  border-radius:var(--radius);
+  cursor:pointer;
+  transition:background .2s,border-color .2s,transform .2s;
+}
+.btn-report:hover{
+  background:#b91c1c;
+  border-color:#b91c1c;
+  transform:translateY(-2px);
+}
+.btn-report:active{transform:translateY(0)}
+
+/* ========================================
+   PÁGINA DE DENÚNCIA
+   ======================================== */
+.report-page{min-height:calc(100vh - 76px);background:var(--dark)}
+.report-header{text-align:center;max-width:800px;margin:0 auto 48px}
+.report-form-container{max-width:900px;margin:0 auto;background:rgba(255,255,255,.03);border:1px solid var(--dark-line);border-radius:var(--radius);padding:clamp(32px,5vw,48px)}
+.report-form{color:var(--text-invert)}
+.report-type-selector{margin-bottom:40px}
+.report-type-options{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin-top:16px}
+.report-type-option{display:block;cursor:pointer;border:2px solid var(--dark-line);border-radius:var(--radius);padding:24px;background:rgba(255,255,255,.02);transition:all .2s}
+.report-type-option input{position:absolute;opacity:0;pointer-events:none}
+.report-type-option:hover{border-color:rgba(244,245,247,.3);background:rgba(255,255,255,.04)}
+.report-type-option.active{border-color:var(--accent);background:rgba(232,73,15,.08)}
+.option-content{display:flex;flex-direction:column;gap:8px}
+.option-icon{display:inline-flex;align-items:center;justify-content:center;width:36px;height:36px;margin-bottom:4px;color:var(--accent)}
+.option-title{font:700 15px var(--font-sans);color:var(--text-invert)}
+.option-desc{font-size:12.5px;color:var(--text-invert-muted);line-height:1.5}
+
+.report-section{margin-bottom:36px;padding-bottom:36px;border-bottom:1px solid var(--dark-line)}
+.report-section:last-of-type{border-bottom:0}
+.section-subtitle{font-size:17px;font-weight:700;color:var(--text-invert);margin-bottom:20px}
+
+.report-form .field{margin-bottom:20px}
+.report-form .field label{color:var(--text-invert-muted);font-weight:600;font-size:13px}
+.report-form .field input,
+.report-form .field textarea,
+.report-form .field select{
+  background:rgba(255,255,255,.08);
+  border:1px solid var(--dark-line);
+  color:var(--text-invert);
+}
+.report-form .field input::placeholder,
+.report-form .field textarea::placeholder{color:var(--text-invert-muted);opacity:.6}
+.report-form .field input:focus,
+.report-form .field textarea:focus,
+.report-form .field select:focus{border-color:var(--accent)}
+.report-form .field select{appearance:none;color-scheme:dark;width:100%;border-radius:var(--radius);padding:12px 40px 12px 14px;font:400 14px/1.5 var(--font-sans);background-image:url("data:image/svg+xml,%3Csvg width='12' height='8' fill='none' xmlns='http://www.w3.org/2000/svg'%3E%3Cpath d='M1 1l5 5 5-5' stroke='%23f4f5f7' stroke-width='1.5' stroke-linecap='round'/%3E%3C/svg%3E");background-repeat:no-repeat;background-position:right 14px center}
+.report-form .field select option{background:var(--ink-deep);color:var(--text-invert)}
+.report-form .report-cancel{color:var(--text-invert);border-color:rgba(244,245,247,.7);background:rgba(255,255,255,.06)}
+.report-form .report-cancel:hover:not(:disabled){border-color:#fff;background:rgba(255,255,255,.14)}
+.report-form .report-cancel:disabled{opacity:.55;cursor:not-allowed}
+
+.report-disclaimer{display:flex;gap:16px;padding:20px;background:rgba(16,185,129,.08);border:1px solid rgba(16,185,129,.3);border-radius:var(--radius);margin-bottom:32px}
+.report-disclaimer p{font-size:13.5px;line-height:1.6;color:var(--text-invert);margin:0}
+
+.report-success{text-align:center;max-width:600px;margin:0 auto;padding:48px 32px}
+.success-icon{width:72px;height:72px;border-radius:50%;background:#10b981;color:#fff;display:flex;align-items:center;justify-content:center;margin:0 auto 24px}
+.report-success h2{font-size:28px;font-weight:800;color:var(--text-invert);margin-bottom:16px}
+.report-success p{font-size:15px;line-height:1.7;color:var(--text-invert-muted);margin-bottom:12px}
+
+@media (max-width:768px){
+  .report-type-options{grid-template-columns:1fr}
+  .report-type-option{padding:20px}
+}
+
+/* ==========================================================
+   ADMIN DE GARANTIAS (.gadm) — tema escuro
+   ========================================================== */
+.gadm{min-height:100vh;background:var(--dark);color:var(--text-invert);padding-bottom:120px}
+.gadm .container{max-width:1280px}
+.gadm .adm-sm{padding:10px 14px;font-size:10.5px}
+.g-staging-banner{margin-top:20px;padding:12px 16px;border:1px solid rgba(250,204,21,.45);border-radius:var(--radius);background:rgba(250,204,21,.1);color:#fde68a;font-size:13px;font-weight:700}
+.g-top{display:flex;justify-content:space-between;align-items:flex-start;gap:16px;flex-wrap:wrap;padding-top:30px}
+.g-title{font-size:clamp(22px,3vw,30px);font-weight:800;letter-spacing:-.01em}
+.g-crumbs{display:flex;gap:8px;flex-wrap:wrap;margin-top:8px;font-size:12.5px;color:var(--text-invert-muted)}
+.g-crumbs span+span::before{content:"›";margin-right:8px;color:var(--text-faint)}
+.g-nav{display:flex;gap:10px;flex-wrap:wrap}
+.g-card{background:rgba(255,255,255,.035);border:1px solid var(--dark-line);border-radius:8px;padding:clamp(18px,2.4vw,26px);margin-top:18px}
+.g-card h2{font:700 12.5px var(--font-sans);letter-spacing:.09em;text-transform:uppercase;margin-bottom:6px}
+.g-card h2 small{color:var(--text-invert-muted);font-weight:600}
+.g-sub{font-size:13px;line-height:1.6;color:var(--text-invert-muted);margin-bottom:16px;max-width:90ch}
+.g-label{display:block;font:600 12.5px var(--font-sans);margin-bottom:8px;color:var(--text-invert)}
+.g-label i{color:var(--accent);font-style:normal}
+.g-input,.g-select{width:100%;background:var(--ink-deep);border:1px solid rgba(255,255,255,.16);border-radius:var(--radius);padding:11px 13px;font:400 14px var(--font-sans);color:var(--text-invert);transition:border-color .2s}
+.g-input::placeholder{color:rgba(168,173,181,.5)}
+.g-input:focus,.g-select:focus{outline:none;border-color:var(--accent)}
+.g-select{appearance:auto;color-scheme:dark}
+.g-input--sm{padding:8px 11px;font-size:13px;flex:1}
+.g-search{display:flex;gap:12px;flex-wrap:wrap;align-items:center}
+.g-chip{display:inline-flex;align-items:center;gap:8px;background:rgba(255,255,255,.07);border-radius:6px;padding:10px 14px;font-size:12.5px;color:var(--text-invert-muted)}
+.g-chip svg{color:#34d399}
+.g-grid{display:grid;grid-template-columns:1fr 1fr 1fr;gap:18px 20px}
+.g-span2{grid-column:span 2}
+.g-dateWrap{position:relative}
+.g-dateWrap svg{position:absolute;left:12px;top:50%;transform:translateY(-50%);color:var(--text-invert-muted);pointer-events:none}
+.g-input--date{padding-left:38px;color-scheme:dark}
+.g-remaining{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;min-height:44px;background:var(--ink-deep);border:1px solid rgba(255,255,255,.16);border-radius:var(--radius);padding:10px 14px;font-size:13.5px}
+.g-badge{display:inline-block;font:700 10.5px var(--font-mono);letter-spacing:.07em;text-transform:uppercase;border-radius:99px;padding:5px 11px;white-space:nowrap;border:1px solid}
+.g-badge--ok{color:#34d399;border-color:rgba(52,211,153,.45);background:rgba(16,185,129,.1)}
+.g-badge--off{color:#f87171;border-color:rgba(248,113,113,.45);background:rgba(220,38,38,.1)}
+.g-badge--pub{color:#fdba74;border-color:rgba(232,73,15,.55);background:rgba(232,73,15,.1)}
+.g-badge--draft{color:var(--text-invert-muted);border-color:rgba(255,255,255,.2)}
+.g-access-code{display:flex;align-items:center;gap:12px;flex-wrap:wrap}
+.g-access-code code{flex:1;min-width:0;overflow-wrap:anywhere;background:var(--ink-deep);border:1px solid rgba(255,255,255,.16);border-radius:var(--radius);padding:12px 14px;color:#34d399;font:600 13px var(--font-mono);letter-spacing:.04em}
+.g-access-code__note{display:block;margin-top:12px;color:var(--text-invert-muted);font-size:12px}
+
+/* campo "SN" */
+.g-sn{flex:1;min-width:0;display:flex;align-items:center;gap:8px;background:var(--ink-deep);border:1px solid rgba(255,255,255,.16);border-radius:6px;padding:0 11px;cursor:text}
+.g-sn:focus-within{border-color:var(--accent)}
+.g-sn b{font:600 10.5px var(--font-mono);color:var(--text-faint)}
+.g-sn svg{color:var(--text-invert-muted)}
+.g-sn input{flex:1;min-width:0;background:none;border:0;padding:10px 0;color:var(--text-invert);font:400 13.5px var(--font-mono);letter-spacing:.04em}
+.g-sn input:focus{outline:none}
+.g-sn--lg{flex:none;width:min(100%,300px)}
+.g-sn--lg input{font-size:15px;letter-spacing:.12em}
+
+/* grade de peças */
+.g-parts{display:grid;grid-template-columns:1fr 1fr;border:1px solid var(--dark-line);border-radius:8px;overflow:hidden;align-items:start}
+.g-part{padding:12px 16px;border-top:1px solid var(--dark-line)}
+.g-part:nth-child(-n+2){border-top:0}
+.g-part:nth-child(odd){border-right:1px solid var(--dark-line)}
+.g-part__row{display:flex;align-items:center;gap:12px}
+.g-part__name{display:flex;align-items:center;gap:10px;flex:0 0 148px;font-size:13.5px}
+.g-part__name svg{color:var(--text-invert-muted);flex-shrink:0}
+.g-add{background:none;border:0;color:var(--accent);font:600 12px var(--font-sans);cursor:pointer;display:inline-flex;align-items:center;gap:4px;white-space:nowrap;padding:6px 2px}
+.g-add:hover{color:#ff7a45}
+.g-extra{display:flex;align-items:center;gap:10px;margin-top:8px;padding-left:160px}
+.g-tag{font:600 10.5px var(--font-sans);color:var(--text-invert-muted);border:1px solid rgba(255,255,255,.2);border-radius:5px;padding:3px 8px;white-space:nowrap}
+.g-icon-btn{background:none;border:0;color:var(--text-invert-muted);cursor:pointer;display:flex;padding:6px}
+.g-icon-btn:hover{color:#f87171}
+
+/* lista */
+.g-listhead{display:flex;justify-content:space-between;align-items:center;gap:14px;flex-wrap:wrap;margin-bottom:12px}
+.g-filter{max-width:300px}
+.g-error{background:rgba(220,38,38,.12);border:1px solid rgba(248,113,113,.4);color:#fecaca;border-radius:6px;padding:12px 16px;font-size:13.5px;margin-bottom:12px}
+.g-item{display:flex;align-items:center;gap:16px;flex-wrap:wrap;padding:14px 0;border-top:1px solid var(--dark-line)}
+.g-item__main{flex:1;min-width:240px}
+.g-item__main b{display:block;font:700 14px var(--font-mono);letter-spacing:.05em}
+.g-item__main span{display:block;font-size:14px;margin-top:2px}
+.g-item__main small{display:block;font-size:12px;color:var(--text-invert-muted);margin-top:3px}
+.g-item__tags{display:flex;gap:8px;flex-wrap:wrap}
+.g-item__btns{display:flex;gap:8px;flex-wrap:wrap}
+.gadm .g-danger{color:#fca5a5;border-color:rgba(248,113,113,.4)}
+.gadm .g-danger:hover{border-color:#f87171;background:rgba(220,38,38,.1)}
+
+/* barra de ações fixa */
+.g-footer{position:fixed;left:0;right:0;bottom:0;z-index:30;background:var(--ink-deep);border-top:1px solid var(--dark-line);padding:14px 0}
+.g-footer__in{display:flex;align-items:center;justify-content:space-between;gap:14px;flex-wrap:wrap}
+.g-footer__btns{display:flex;gap:10px;flex-wrap:wrap}
+.g-hint{display:inline-flex;align-items:center;gap:8px;font-size:12.5px;color:var(--text-invert-muted)}
+
+@media (max-width:900px){
+  .g-grid{grid-template-columns:1fr 1fr}
+  .g-span2{grid-column:1/-1}
+  .g-parts{grid-template-columns:1fr}
+  .g-part:nth-child(2){border-top:1px solid var(--dark-line)}
+  .g-part:nth-child(odd){border-right:0}
+}
+@media (max-width:560px){
+  .g-grid{grid-template-columns:1fr}
+  .g-part__row{flex-wrap:wrap}
+  .g-part__name{flex:1 0 100%}
+  .g-extra{padding-left:0;flex-wrap:wrap}
+  .g-hint{display:none}
+  .g-footer__in,.g-footer__btns{width:100%}
+  .g-footer__btns .btn{flex:1;justify-content:center;padding-left:10px;padding-right:10px}
+}

@@ -4,8 +4,16 @@
 
 [build.environment]
   NODE_VERSION = "20"
+
+[context.production.environment]
   VITE_SUPABASE_URL = "https://lwiazqxpaqujvuvmghvq.supabase.co"
   VITE_SUPABASE_PUBLISHABLE_KEY = "sb_publishable_YWdMMM40PFhKS5GLmMGqAQ_a9IdhfHJ"
+
+[context.deploy-preview]
+  command = "npm run build:staging"
+
+[context.branch-deploy]
+  command = "npm run build:staging"
 
 # O Vite gera arquivos em dist/. Rotas do app (/admin, /catalogos) precisam
 # cair no index.html; arquivos reais continuam sendo servidos antes deste redirect.

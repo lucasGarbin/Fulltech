@@ -171,6 +171,8 @@ function AdminPanel({ onLogout }) {
         <div className="container">
           <h1>Catálogos · Administração</h1>
           <div className="adm-actions">
+            <a href="/admin/garantias" className="btn btn--accent adm-sm"
+               onClick={(e) => { e.preventDefault(); navigate("/admin/garantias"); }}>Garantias de equipamentos</a>
             <a href="/#inicio" className="btn btn--ghost" onClick={goSite}>Ver site</a>
             <button type="button" className="btn btn--ghost" onClick={() => onLogout().catch((err) => showToast(errorText(err)))}>Sair</button>
           </div>

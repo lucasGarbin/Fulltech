@@ -20,11 +20,11 @@ export async function verifyMailer() {
   return true;
 }
 
-export async function sendMail({ subject, text, html, replyTo, attachments }) {
+export async function sendMail({ subject, text, html, replyTo, to, attachments }) {
   if (!isMailConfigured()) throw new HttpError(503, "Servidor de e-mail não configurado.");
   return transporter.sendMail({
     from: `"Site Fulltech" <${user}>`, /* o Gmail só envia em nome da própria conta */
-    to: process.env.MAIL_TO || user,
+    to: to || process.env.MAIL_TO || user, // Permite destinatário customizado
     replyTo,
     subject,
     text,

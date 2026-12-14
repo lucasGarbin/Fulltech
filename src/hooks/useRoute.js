@@ -5,14 +5,16 @@ export function getRouteState() {
   const hash = window.location.hash || "";
 
   const isCatalogos = pathname === "/catalogos" || hash.startsWith("#/catalogos");
-  const isAdmin = pathname === "/admin" || hash.startsWith("#/admin");
-  const isHome = !isCatalogos && !isAdmin;
+  const isAdminWarranties = pathname === "/admin/garantias" || hash === "#/admin/garantias";
+  const isAdmin = !isAdminWarranties && (pathname === "/admin" || hash.startsWith("#/admin"));
+  const isHome = !isCatalogos && !isAdmin && !isAdminWarranties;
 
   return {
     pathname,
     hash,
     isCatalogos,
     isAdmin,
+    isAdminWarranties,
     isHome,
   };
 }

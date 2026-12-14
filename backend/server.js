@@ -9,7 +9,8 @@ import catalogosRouter from "./catalogos.js";
 import { UPLOAD_DIR } from "./store.js";
 import { isMailConfigured, sendMail, verifyMailer } from "./mailer.js";
 import { pick, validateContato, validateChamado, CONTATO_FIELDS, CHAMADO_FIELDS } from "./validators.js";
-import { contatoEmail, chamadoEmail, generateProtocol } from "./templates.js";
+import { contatoEmail, chamadoEmail, denunciaEmail, generateProtocol } from "./templates.js";
+import { securityHeaders, reportLimiter } from "./security.js";
 
 const PORT = Number(process.env.PORT) || 5000;
 const MAX_FILE_BYTES = (Number(process.env.MAX_FILE_MB) || 10) * 1024 * 1024;
@@ -19,6 +20,9 @@ const ORIGINS = (process.env.CORS_ORIGIN || "http://localhost:5173,http://127.0.
 
 const app = express();
 app.disable("x-powered-by");
+
+/* ---------- HEADERS DE SEGURANÇA ---------- */
+app.use(securityHeaders);
 
 /* ---------- CORS ---------- */
 app.use(
@@ -87,6 +91,61 @@ app.post("/api/chamado", limiter, upload.single("nota"), async (req, res, next) 
     }
     const protocolo = generateProtocol();
     await sendMail(chamadoEmail(data, protocolo, req.file)); /* req.file → anexo */
+    res.json({ ok: true, protocolo });
+  } catch (err) {
+    next(err);
+  }
+});
+
+/* ---------- Denúncia (Canal de Integridade) ---------- */
+const uploadEvidence = multer({
+  storage: multer.memoryStorage(),
+  limits: { fileSize: 5 * 1024 * 1024, files: 1, fields: 20, fieldSize: 20 * 1024 }, // 5 MB
+  fileFilter(req, file, cb) {
+    const ext = path.extname(file.originalname).slice(1).toLowerCase();
+    if (!ALLOWED_EXT.has(ext)) return cb(new HttpError(400, `Formato .${ext || "?"} não permitido.`));
+    cb(null, true);
+  },
+});
+
+const DENUNCIA_FIELDS = {
+  reportType: 20,
+  category: 200,
+  date: 20,
+  description: 10000,
+  name: 150,
+  email: 160,
+  phone: 20,
+};
+
+app.post("/api/denuncia", reportLimiter, uploadEvidence.single("evidence"), async (req, res, next) => {
+  try {
+    const data = pick(req.body, DENUNCIA_FIELDS);
+    
+    // Validação básica
+    if (!data.reportType || !["anonima", "identificada"].includes(data.reportType)) {
+      return res.status(400).json({ ok: false, message: "Tipo de relato inválido." });
+    }
+    
+    if (!data.category || !data.date || data.description.length < 20) {
+      return res.status(400).json({ ok: false, message: "Preencha todos os campos obrigatórios." });
+    }
+    
+    // Se identificada, valida dados pessoais
+    if (data.reportType === "identificada") {
+      if (!data.name || data.name.length < 3) {
+        return res.status(400).json({ ok: false, message: "Informe seu nome completo." });
+      }
+      if (!data.email || !/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(data.email)) {
+        return res.status(400).json({ ok: false, message: "Informe um e-mail válido." });
+      }
+      if (!data.phone || data.phone.replace(/\D/g, "").length < 10) {
+        return res.status(400).json({ ok: false, message: "Informe um telefone válido." });
+      }
+    }
+    
+    const protocolo = generateProtocol();
+    await sendMail(denunciaEmail(data, protocolo, req.file));
     res.json({ ok: true, protocolo });
   } catch (err) {
     next(err);

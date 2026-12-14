@@ -6,7 +6,7 @@
   "main": "server.js",
   "scripts": {
     "start": "node server.js",
-    "dev": "node --watch --watch-path=server.js --watch-path=auth.js --watch-path=catalogos.js --watch-path=catalogoRules.js --watch-path=env.js --watch-path=errors.js --watch-path=mailer.js --watch-path=store.js --watch-path=templates.js --watch-path=validators.js --watch-path=.env server.js"
+    "dev": "node --watch --watch-path=server.js --watch-path=auth.js --watch-path=catalogos.js --watch-path=catalogoRules.js --watch-path=env.js --watch-path=errors.js --watch-path=mailer.js --watch-path=store.js --watch-path=templates.js --watch-path=validators.js --watch-path=security.js --watch-path=.env server.js"
   },
   "engines": { "node": ">=18" },
   "dependencies": {

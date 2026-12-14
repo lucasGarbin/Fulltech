@@ -50,6 +50,44 @@ export default function Valores() {
             </article>
           ))}
         </div>
+
+        {/* NOVA SUBSEÇÃO: CANAL DE INTEGRIDADE E DENÚNCIAS */}
+        <div className="integrity-channel">
+          <h3 className="integrity-title">Canal de Integridade e Denúncias</h3>
+          <div className="integrity-content">
+            <p>
+              A Fulltech Equipamentos LTDA EPP mantém o compromisso com a ética, a
+              transparência e a integridade em todas as suas atividades —
+              especialmente no relacionamento com órgãos públicos, licitações,
+              fornecedores, clientes e equipes.
+            </p>
+            <p>
+              Este espaço é destinado ao relato seguro e confidencial de condutas
+              que possam violar nossos princípios éticos, diretrizes anticorrupção
+              ou normas aplicáveis, tais como suborno, fraude, manipulação de
+              registros ou testes, conflito de interesses, assédio ou qualquer
+              irregularidade.
+            </p>
+            <p>
+              Você pode registrar o seu relato de forma anônima ou identificada.
+              Todos os envios são tratados com sigilo, critério e seriedade, com
+              vedação expressa a qualquer tipo de retaliação contra quem relata de
+              boa-fé.
+            </p>
+          </div>
+          <div className="integrity-action">
+            <a 
+              href="/denuncia" 
+              className="btn btn-report"
+              onClick={(e) => {
+                e.preventDefault();
+                window.location.href = "/#/denuncia";
+              }}
+            >
+              DENUNCIE AQUI
+            </a>
+          </div>
+        </div>
       </div>
     </section>
   );

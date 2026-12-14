@@ -57,3 +57,43 @@ export function chamadoEmail(d, protocolo, file) {
       : [],
   };
 }
+
+export function denunciaEmail(d, protocolo, file) {
+  const isAnonymous = d.reportType === "anonima";
+  
+  const rows = [
+    ["Protocolo", protocolo],
+    ["Tipo de Relato", isAnonymous ? "ANÔNIMA" : "IDENTIFICADA"],
+    ["Categoria", d.category],
+    ["Data do Ocorrido", d.date],
+    ["Descrição", d.description],
+  ];
+  
+  if (!isAnonymous) {
+    rows.push(
+      ["Nome do Denunciante", d.name],
+      ["E-mail", d.email],
+      ["Telefone", d.phone]
+    );
+  }
+  
+  if (file) {
+    rows.push(["Evidência Anexada", path.basename(file.originalname)]);
+  }
+  
+  const { text, html } = build(
+    `${isAnonymous ? "🔒 DENÚNCIA ANÔNIMA" : "👤 DENÚNCIA IDENTIFICADA"} - Canal de Integridade ${protocolo}`,
+    rows
+  );
+  
+  return {
+    subject: oneLine(`[Denúncia ${protocolo}] ${d.category}`),
+    replyTo: isAnonymous ? undefined : d.email,
+    to: "denuncia@fulltechequipamentos.com.br", // E-mail específico para denúncias
+    text,
+    html,
+    attachments: file
+      ? [{ filename: path.basename(file.originalname), content: file.buffer, contentType: file.mimetype }]
+      : [],
+  };
+}
