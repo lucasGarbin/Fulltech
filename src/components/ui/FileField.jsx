@@ -5,10 +5,22 @@ import { MAX_ATTACHMENT_BYTES } from "../../services/email";
 const ACCEPT = ["png", "jpg", "jpeg", "pdf", "zip", "rar", "txt"];
 const fmt = (n) => (n < 1048576 ? Math.round(n / 1024) + " KB" : (n / 1048576).toFixed(1) + " MB");
 
-/* O <input type="file" name="nota"> mantém o ficheiro real no formulário,
-   para o envio multipart ao backend (ver services/email.js). */
-export default function FileField({ label, file, error, onFile }) {
+/* O input mantém o ficheiro real no formulário; o nome pode ser lido no envio. */
+export default function FileField({
+  label,
+  file,
+  error,
+  onFile,
+  name = "nota",
+  accept = ACCEPT.map((ext) => `.${ext}`).join(","),
+  maxSize = MAX_ATTACHMENT_BYTES / 1048576,
+}) {
   const inputRef = useRef(null);
+  const extensions = accept
+    .split(",")
+    .map((value) => value.trim().replace(/^\./, "").toLowerCase())
+    .filter(Boolean);
+  const maxBytes = maxSize * 1048576;
 
   /* Quando o ficheiro é removido ou o formulário é limpo, esvazia o input */
   useEffect(() => {
@@ -19,14 +31,14 @@ export default function FileField({ label, file, error, onFile }) {
     const f = e.target.files && e.target.files[0];
     if (!f) return;
     const ext = f.name.split(".").pop().toLowerCase();
-    if (!ACCEPT.includes(ext)) {
+    if (!extensions.includes(ext)) {
       e.target.value = "";
-      onFile(null, `Formato .${ext} não permitido (use: ${ACCEPT.join(", ")})`);
+      onFile(null, `Formato .${ext} não permitido (use: ${extensions.map((value) => `.${value}`).join(", ")})`);
       return;
     }
-    if (f.size > MAX_ATTACHMENT_BYTES) {
+    if (f.size > maxBytes) {
       e.target.value = "";
-      onFile(null, `Ficheiro excede ${fmt(MAX_ATTACHMENT_BYTES)}.`);
+      onFile(null, `Ficheiro excede ${fmt(maxBytes)}.`);
       return;
     }
     onFile({ name: f.name, size: f.size }, null);
@@ -35,11 +47,11 @@ export default function FileField({ label, file, error, onFile }) {
   return (
     <div className="field field--full">
       <label>{label}</label>
-      <input ref={inputRef} type="file" name="nota" hidden accept={ACCEPT.map((x) => "." + x).join(",")} onChange={handle} />
+      <input ref={inputRef} type="file" name={name} hidden accept={accept} onChange={handle} />
       <button type="button" className="file-drop" onClick={() => inputRef.current.click()}>
         <PaperclipIcon size={20} />
         <span>
-          <b>{file ? file.name : "Anexar cópia da nota"}</b>
+          <b>{file ? file.name : label}</b>
         </span>
       </button>
       {file && (

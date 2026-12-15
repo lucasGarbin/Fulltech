@@ -4,8 +4,9 @@ import AdminGate from "../components/admin/AdminGate";
 import { showToast } from "../utils/toast";
 import {
   SearchIcon, CheckIcon, PlusIcon, TrashIcon, CalendarIcon, ShieldIcon,
-  CpuIcon, BoardIcon, MemoryIcon, SsdIcon, DriveIcon, WifiIcon, GpuIcon, DiscIcon, CaseIcon, PowerIcon, DotsIcon,
+  CpuIcon, BoardIcon, MemoryIcon, SsdIcon, DriveIcon, WifiIcon, GpuIcon, DiscIcon, CaseIcon, PowerIcon, DotsIcon, DownloadIcon,
 } from "../components/ui/Icons";
+import { downloadWarrantiesBackup } from "../utils/exportWarranties";
 import { listWarranties, findWarrantyBySerial, saveWarranty, setWarrantyPublished, deleteWarranty } from "../services/warranties";
 import {
   PART_TYPES, PART_LABEL, WARRANTY_MONTHS, monthsLabel, EQUIPMENT_SERIAL_RE, PART_SERIAL_MAX,
@@ -126,6 +127,7 @@ function Panel({ onLogout }) {
   const [list, setList] = useState(null);
   const [listError, setListError] = useState("");
   const [filter, setFilter] = useState("");
+  const [exporting, setExporting] = useState(false);
 
   const reload = useCallback(async () => {
     try {
@@ -160,6 +162,24 @@ function Panel({ onLogout }) {
     setSearchSerial(rec.serial_number);
     setForm(fromRecord(rec));
     window.scrollTo({ top: 0, behavior: "smooth" });
+  };
+
+  /* Backup: busca os dados direto do banco (não usa a lista em tela, que pode estar desatualizada). */
+  const exportBackup = async () => {
+    if (exporting) return;
+    setExporting(true);
+    try {
+      const all = await listWarranties();
+      if (!all.length) return showToast("Não há equipamentos cadastrados para exportar.");
+      all.forEach((w) => w.components?.sort((a, b) => a.position - b.position));
+      const n = await downloadWarrantiesBackup(all);
+      showToast(`Backup gerado: ${n} equipamento${n === 1 ? "" : "s"}.`);
+    } catch (err) {
+      console.error(err);
+      showToast(err.message || "Não foi possível gerar o backup.");
+    } finally {
+      setExporting(false);
+    }
   };
 
   const cancel = () => { setForm(null); setSearchSerial(""); };
@@ -247,6 +267,10 @@ function Panel({ onLogout }) {
             {form && (
               <span className="g-chip"><CheckIcon size={14} />{form.id ? `Editando SN: ${form.serial}` : `Novo equipamento SN: ${form.serial}`}</span>
             )}
+            <button type="button" className="btn btn--ghost g-export" onClick={exportBackup} disabled={exporting}
+                    title="Baixa um arquivo Excel com todos os equipamentos, peças e números de série">
+              <DownloadIcon size={15} />{exporting ? "Gerando..." : "Exportar Backup"}
+            </button>
           </div>
         </form>
 

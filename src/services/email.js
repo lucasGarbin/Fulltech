@@ -47,6 +47,7 @@ export function sendContactForm({ nome, email, assunto, mensagem }) {
 }
 
 const MAX_CHAMADO_ANEXO = 4 * 1024 * 1024;
+const MAX_DENUNCIA_ANEXO = 5 * 1024 * 1024;
 
 function toBase64(buffer) {
   const bytes = new Uint8Array(buffer);
@@ -88,6 +89,37 @@ export async function sendSupportForm(values, formEl) {
   }
 
   const { data, error } = await supabase.functions.invoke("chamado", { body });
+  if (error) {
+    const payload = await readFunctionError(error);
+    throw new ApiError(payload.message || "Não foi possível enviar agora.", {
+      status: payload.status || 502,
+      fieldErrors: payload.errors,
+    });
+  }
+  if (!data?.protocolo) throw new ApiError("Não foi possível enviar agora.", { status: 502 });
+  return data;
+}
+
+/* Canal de Integridade → Edge Function do Supabase. */
+export async function sendIntegrityReport(values, formEl) {
+  const body = {};
+  Object.entries(values).forEach(([key, value]) => {
+    body[key] = String(value ?? "").trim();
+  });
+
+  const file = formEl?.elements?.evidence?.files?.[0];
+  if (file) {
+    if (file.size > MAX_DENUNCIA_ANEXO) {
+      throw new ApiError("O anexo é demasiado grande (máx. 5 MB).", { status: 413 });
+    }
+    body.anexo = {
+      name: file.name,
+      type: file.type || "application/octet-stream",
+      data: toBase64(await file.arrayBuffer()),
+    };
+  }
+
+  const { data, error } = await supabase.functions.invoke("denuncia", { body });
   if (error) {
     const payload = await readFunctionError(error);
     throw new ApiError(payload.message || "Não foi possível enviar agora.", {

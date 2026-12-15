@@ -7,6 +7,7 @@ import { ShieldIcon, CheckIcon, AlertIcon, LockIcon, UserIcon } from "../compone
 import { validateText, validateEmail, validatePhone, formatPhone } from "../utils/validators";
 import { sanitizeInput } from "../utils/helpers";
 import { showToast } from "../utils/toast";
+import { getEmailErrorMessage, sendIntegrityReport } from "../services/email";
 
 const CATEGORIES = [
   "Suborno ou corrupção",
@@ -35,6 +36,7 @@ export default function Denuncia() {
   const [errors, setErrors] = useState({});
   const [sending, setSending] = useState(false);
   const [success, setSuccess] = useState(false);
+  const [protocol, setProtocol] = useState("");
 
   const validate = () => {
     const errs = {};
@@ -74,39 +76,27 @@ export default function Denuncia() {
     setSending(true);
 
     try {
-      const formData = new FormData();
-      formData.append("reportType", reportType);
-      formData.append("category", category);
-      formData.append("date", date);
-      formData.append("description", sanitizeInput(description));
+      const data = await sendIntegrityReport({
+        reportType,
+        category,
+        date,
+        description: sanitizeInput(description),
+        ...(reportType === "identificada" && {
+          name: sanitizeInput(name),
+          email: email.trim(),
+          phone: phone.replace(/\D/g, ""),
+        }),
+      }, e.currentTarget);
 
-      if (reportType === "identificada") {
-        formData.append("name", sanitizeInput(name));
-        formData.append("email", email.trim());
-        formData.append("phone", phone.replace(/\D/g, ""));
-      }
-
-      if (file) {
-        formData.append("evidence", file);
-      }
-
-      const API_URL = import.meta.env.VITE_API_URL || "http://localhost:5000";
-      const response = await fetch(`${API_URL}/api/denuncia`, {
-        method: "POST",
-        body: formData,
-      });
-
-      const data = await response.json();
-
-      if (!response.ok || !data.ok) {
-        throw new Error(data.message || "Erro ao enviar denúncia");
-      }
-
+      setProtocol(data.protocolo);
       setSuccess(true);
       showToast("Denúncia enviada com sucesso", "success");
     } catch (err) {
-      showToast(err.message || "Erro ao enviar denúncia. Tente novamente.", "error");
-      console.error(err);
+      console.error("Erro no envio da denúncia:", err);
+      if (err?.fieldErrors) {
+        setErrors((current) => ({ ...current, ...err.fieldErrors }));
+      }
+      showToast(getEmailErrorMessage(err), "error");
     } finally {
       setSending(false);
     }
@@ -124,6 +114,7 @@ export default function Denuncia() {
     setFileErr(null);
     setErrors({});
     setSuccess(false);
+    setProtocol("");
   };
 
   return (
@@ -284,12 +275,13 @@ export default function Denuncia() {
                           label="Anexar Evidências (opcional)"
                           file={file}
                           error={fileErr}
+                          name="evidence"
+                          accept=".pdf,.png,.jpg,.jpeg,.zip,.rar"
+                          maxSize={5}
                           onFile={(f, e) => {
                             setFile(f);
                             setFileErr(e);
                           }}
-                          accept=".pdf,.png,.jpg,.jpeg,.zip,.rar"
-                          maxSize={5}
                         />
                       </div>
 
@@ -342,6 +334,7 @@ export default function Denuncia() {
                   pela equipe responsável. Agradecemos por contribuir para um ambiente mais
                   ético e transparente.
                 </p>
+                <span className="protocol">Protocolo: {protocol}</span>
                 {reportType === "identificada" && (
                   <p style={{ fontSize: 14, color: "var(--text-invert-muted)", marginTop: 16 }}>
                     Caso seja necessário, entraremos em contato através do e-mail informado.
