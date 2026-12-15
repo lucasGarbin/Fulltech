@@ -296,6 +296,7 @@ export default function ConsultaGarantia() {
                               <div className="component-details-public">
                                 <span className="component-name-public">{comp.name}</span>
                               </div>
+                              {comp.serial && <span className="component-serial-public">S/N: {comp.serial}</span>}
                               <div className="component-status-public">
                                 {(countdown && !countdown.expired) ? (
                                   <span className="status-tag-active"><CheckIcon size={14} />Em garantia</span>

@@ -189,7 +189,7 @@ language sql stable security definer set search_path = public as $$
     w.warranty_start_date, w.warranty_months, w.warranty_end_date, now(),
     coalesce((
       select jsonb_agg(jsonb_build_object(
-               'type', c.component_type, 'name', c.component_name
+               'type', c.component_type, 'name', c.component_name, 'serial', c.serial_number
              ) order by c.position, c.created_at)
         from public.warranty_components c where c.warranty_id = w.id
     ), '[]'::jsonb)

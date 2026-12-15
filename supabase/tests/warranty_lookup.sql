@@ -31,7 +31,7 @@ begin
     (v_unpublished_id, v_unpublished_serial, 'Unpublished equipment', 'PRIVATE-NFE', current_date, 12, false);
 
   insert into public.warranty_components (warranty_id, component_type, component_name, serial_number)
-  values (v_published_id, 'processador', 'Test processor', 'PRIVATE-COMPONENT-SERIAL');
+  values (v_published_id, 'processador', 'Test processor', 'TEST-COMPONENT-SERIAL');
 
   perform set_config('test.warranty_serial', v_published_serial, true);
   perform set_config('test.unpublished_serial', v_unpublished_serial, true);
@@ -61,12 +61,19 @@ begin
   if to_jsonb(v_result) ?| array['nfe_number', 'serial_number', 'model', 'warranty_id'] then
     raise exception 'The public result contains fields that should remain private.';
   end if;
+  if not exists (
+    select 1
+    from jsonb_array_elements(v_result.components) as item(value)
+    where item.value->>'serial' = 'TEST-COMPONENT-SERIAL'
+  ) then
+    raise exception 'The public result does not contain component serials.';
+  end if;
   if exists (
     select 1
     from jsonb_array_elements(v_result.components) as item(value)
-    where item.value ? 'serial' or item.value ? 'id'
+    where item.value ? 'id'
   ) then
-    raise exception 'Component serials or internal IDs are exposed in the public result.';
+    raise exception 'Component internal IDs are exposed in the public result.';
   end if;
   if exists (
     select 1
@@ -99,12 +106,19 @@ begin
   if to_jsonb(v_result) ?| array['nfe_number', 'serial_number', 'model', 'warranty_id'] then
     raise exception 'The authenticated public result contains fields that should remain private.';
   end if;
+  if not exists (
+    select 1
+    from jsonb_array_elements(v_result.components) as item(value)
+    where item.value->>'serial' = 'TEST-COMPONENT-SERIAL'
+  ) then
+    raise exception 'Authenticated results do not contain component serials.';
+  end if;
   if exists (
     select 1
     from jsonb_array_elements(v_result.components) as item(value)
-    where item.value ? 'serial' or item.value ? 'id'
+    where item.value ? 'id'
   ) then
-    raise exception 'Component serials or internal IDs are exposed to authenticated clients.';
+    raise exception 'Component internal IDs are exposed to authenticated clients.';
   end if;
 
   select count(*) into v_count from public.warranties;
