@@ -22,16 +22,14 @@ function friendly(error, fallback) {
 }
 
 /* ---------- Consulta pública (apenas equipamentos publicados) ---------- */
-export async function getWarrantyBySerial(serialNumber, accessCode) {
+export async function getWarrantyBySerial(serialNumber) {
   if (!serialNumber || typeof serialNumber !== "string") throw new Error("Número de série inválido");
-  if (!accessCode || typeof accessCode !== "string") throw new Error("Código de acesso inválido");
   const { data, error } = await supabase.rpc("get_warranty_by_serial", {
     search_serial: serialNumber.trim(),
-    access_code: accessCode.trim(),
   });
   if (error) {
     console.error("Erro ao consultar garantia:", error);
-    throw new Error("Erro ao consultar garantia. Tente novamente.");
+    throw new Error(friendly(error, "Erro ao consultar garantia. Tente novamente."));
   }
   return data && data.length > 0 ? data[0] : null;
 }

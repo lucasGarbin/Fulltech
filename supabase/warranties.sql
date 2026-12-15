@@ -1,6 +1,6 @@
 -- =====================================================================
 -- GARANTIAS — Fulltech Equipamentos  (script único e idempotente)
--- Rode no SQL Editor do Supabase. Pode ser executado de novo sem perda de dados.
+-- Rode no SQL Editor do Supabase. Pode ser reexecutado sem perder registros de garantias.
 -- Requer: public.is_catalog_admin()  (criada em supabase/setup.sql)
 --
 -- SEGURANÇA: as tabelas NÃO são legíveis pelo público. A consulta do cliente
@@ -8,11 +8,12 @@
 -- apenas se estiver publicado). Só administradores leem/gravam as tabelas.
 -- =====================================================================
 
+begin;
+
 -- ---------- Tabelas ----------
 create table if not exists public.warranties (
   id uuid primary key default gen_random_uuid(),
   serial_number text not null unique check (char_length(trim(serial_number)) between 4 and 30),
-  public_access_code text not null default replace(gen_random_uuid()::text, '-', ''),
   model text not null check (char_length(trim(model)) between 2 and 150),
   nfe_number text check (nfe_number is null or char_length(nfe_number) <= 30),
   warranty_start_date date not null,
@@ -36,15 +37,13 @@ create table if not exists public.warranty_components (
 
 -- Atualização de instalações anteriores (warranties.sql antigo)
 alter table public.warranties add column if not exists nfe_number text;
-alter table public.warranties add column if not exists public_access_code text;
 alter table public.warranties add column if not exists published boolean not null default true; -- registros antigos continuam visíveis
 alter table public.warranties alter column published set default false;                         -- novos nascem como rascunho
-update public.warranties
-   set public_access_code = replace(gen_random_uuid()::text, '-', '')
- where public_access_code is null or public_access_code !~ '^[0-9a-fA-F]{32}$';
-alter table public.warranties alter column public_access_code
-  set default replace(gen_random_uuid()::text, '-', '');
-alter table public.warranties alter column public_access_code set not null;
+drop function if exists public.get_warranty_by_serial(text);
+drop function if exists public.get_warranty_by_serial(text, text);
+drop index if exists public.idx_warranties_public_access_code;
+-- Remove apenas o código antigo; mantém os registros e seus componentes.
+alter table public.warranties drop column if exists public_access_code;
 alter table public.warranty_components add column if not exists component_type text not null default 'outros';
 alter table public.warranty_components add column if not exists position integer not null default 0;
 
@@ -62,7 +61,6 @@ alter table public.warranty_components add constraint warranty_components_type_c
   check (component_type in ('processador','placa_mae','memoria','ssd','hdd','wifi','placa_video','dvd','gabinete','fonte','outros'));
 
 create index if not exists idx_warranties_serial on public.warranties(upper(serial_number));
-create unique index if not exists idx_warranties_public_access_code on public.warranties(public_access_code);
 create index if not exists idx_components_warranty on public.warranty_components(warranty_id);
 
 -- ---------- Triggers ----------
@@ -184,9 +182,7 @@ revoke all on function public.warranty_save(jsonb) from public, anon;
 grant execute on function public.warranty_save(jsonb) to authenticated;
 
 -- ---------- Consulta pública (um equipamento publicado por vez) ----------
-drop function if exists public.get_warranty_by_serial(text);
-drop function if exists public.get_warranty_by_serial(text, text);
-create function public.get_warranty_by_serial(search_serial text, access_code text)
+create function public.get_warranty_by_serial(search_serial text)
 returns table (warranty_start_date date, warranty_months integer, warranty_end_date date, server_now timestamptz, components jsonb)
 language sql stable security definer set search_path = public as $$
   select
@@ -201,13 +197,13 @@ language sql stable security definer set search_path = public as $$
   where w.published
     and char_length(trim(coalesce(search_serial, ''))) between 4 and 30
     and upper(w.serial_number) = upper(trim(search_serial))
-    and trim(coalesce(access_code, '')) ~ '^[0-9a-fA-F]{32}$'
-    and upper(w.public_access_code) = upper(trim(access_code))
   limit 1;
 $$;
 
-revoke all on function public.get_warranty_by_serial(text, text) from public, anon, authenticated;
-grant execute on function public.get_warranty_by_serial(text, text) to anon, authenticated;
+revoke all on function public.get_warranty_by_serial(text) from public, anon, authenticated;
+grant execute on function public.get_warranty_by_serial(text) to anon, authenticated;
 
 -- Faz a API do Supabase enxergar as tabelas/funções novas imediatamente
 notify pgrst, 'reload schema';
+
+commit;

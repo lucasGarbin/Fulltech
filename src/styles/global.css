@@ -511,9 +511,6 @@ button.catalog-cat__link{background:none;border:0;padding:0;cursor:pointer;align
 .warranty-search-card{max-width:800px;margin:0 auto 48px;background:rgba(255,255,255,.04);border:1px solid rgba(232,73,15,.4);border-radius:var(--radius);padding:clamp(32px,4vw,48px)}
 .warranty-search-input-group{display:flex;align-items:center;background:var(--card);border:2px solid var(--line);border-radius:var(--radius);padding:0 18px;transition:border-color .2s}
 .warranty-search-input-group:focus-within{border-color:var(--accent)}
-.warranty-access-code{display:block;width:100%;background:var(--card);border:2px solid var(--line);border-radius:var(--radius);padding:14px 16px;font:600 16px var(--font-mono);letter-spacing:.08em;color:var(--ink);transition:border-color .2s}
-.warranty-access-code:focus{outline:none;border-color:var(--accent)}
-.warranty-access-code-help{font-size:12px;color:var(--text-invert-muted);margin-top:8px}
 
 /* Resultado */
 .warranty-result-public{max-width:1200px;margin:0 auto}
@@ -736,9 +733,6 @@ button.catalog-cat__link{background:none;border:0;padding:0;cursor:pointer;align
 .g-badge--off{color:#f87171;border-color:rgba(248,113,113,.45);background:rgba(220,38,38,.1)}
 .g-badge--pub{color:#fdba74;border-color:rgba(232,73,15,.55);background:rgba(232,73,15,.1)}
 .g-badge--draft{color:var(--text-invert-muted);border-color:rgba(255,255,255,.2)}
-.g-access-code{display:flex;align-items:center;gap:12px;flex-wrap:wrap}
-.g-access-code code{flex:1;min-width:0;overflow-wrap:anywhere;background:var(--ink-deep);border:1px solid rgba(255,255,255,.16);border-radius:var(--radius);padding:12px 14px;color:#34d399;font:600 13px var(--font-mono);letter-spacing:.04em}
-.g-access-code__note{display:block;margin-top:12px;color:var(--text-invert-muted);font-size:12px}
 
 /* campo "SN" */
 .g-sn{flex:1;min-width:0;display:flex;align-items:center;gap:8px;background:var(--ink-deep);border:1px solid rgba(255,255,255,.16);border-radius:6px;padding:0 11px;cursor:text}

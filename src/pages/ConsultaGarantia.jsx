@@ -11,7 +11,6 @@ import { formatDateBR, monthsLabel, remainingTime, remainingText } from "../util
 
 export default function ConsultaGarantia() {
   const [serial, setSerial] = useState("");
-  const [accessCode, setAccessCode] = useState("");
   const [loading, setLoading] = useState(false);
   const [result, setResult] = useState(null);
   const [error, setError] = useState("");
@@ -42,28 +41,22 @@ export default function ConsultaGarantia() {
       return;
     }
 
-    const cleanAccessCode = accessCode.trim().toUpperCase();
-    if (!/^[0-9A-F]{32}$/.test(cleanAccessCode)) {
-      setError("Informe o código de acesso de 32 caracteres recebido com o equipamento.");
-      return;
-    }
-
     setLoading(true);
     setError("");
     setResult(null);
 
     try {
-      const data = await getWarrantyBySerial(cleanSerial, cleanAccessCode);
+      const data = await getWarrantyBySerial(cleanSerial);
       
       if (!data) {
-        setError("Não encontramos uma garantia com esses dados. Confira a série e o código de acesso.");
+        setError("Não encontramos uma garantia publicada com esse número de série. Confira os dados e tente novamente.");
         return;
       }
 
       setResult(data);
     } catch (err) {
-      setError("Erro ao consultar garantia. Tente novamente em alguns instantes.");
       console.error(err);
+      setError(err.message || "Erro ao consultar garantia. Tente novamente em alguns instantes.");
     } finally {
       setLoading(false);
     }
@@ -71,7 +64,6 @@ export default function ConsultaGarantia() {
 
   const handleReset = () => {
     setSerial("");
-    setAccessCode("");
     setResult(null);
     setError("");
     setCountdown(null);
@@ -122,7 +114,7 @@ export default function ConsultaGarantia() {
                   CONSULTE A GARANTIA DO SEU EQUIPAMENTO
                 </h2>
                 <p style={{ fontSize: 13.5, color: "var(--text-invert-muted)", marginBottom: 24, textAlign: "center" }}>
-                  Informe o número de série e o código de acesso fornecido para consultar a garantia do equipamento.
+                  Informe o número de série do equipamento para consultar a garantia.
                 </p>
 
                 <form onSubmit={handleSearch}>
@@ -176,36 +168,6 @@ export default function ConsultaGarantia() {
                     )}
                   </div>
 
-                  <label htmlFor="warranty-access-code" style={{
-                    display: "block",
-                    fontSize: 12,
-                    fontWeight: 600,
-                    color: "var(--text-invert-muted)",
-                    marginTop: 18,
-                    marginBottom: 10,
-                    textTransform: "uppercase",
-                    letterSpacing: ".06em"
-                  }}>
-                    Código de acesso do equipamento
-                  </label>
-                  <input
-                    id="warranty-access-code"
-                    className="warranty-access-code"
-                    type="text"
-                    inputMode="text"
-                    autoComplete="off"
-                    spellCheck="false"
-                    maxLength={32}
-                    value={accessCode}
-                    onChange={(e) => setAccessCode(e.target.value.replace(/[^0-9a-f]/gi, "").slice(0, 32).toUpperCase())}
-                    disabled={loading}
-                    placeholder="32 caracteres"
-                    aria-describedby="warranty-access-code-help"
-                  />
-                  <p id="warranty-access-code-help" className="warranty-access-code-help">
-                    Use o código fornecido junto com os dados do equipamento.
-                  </p>
-                  
                   {error && (
                     <div style={{
                       display: "flex",

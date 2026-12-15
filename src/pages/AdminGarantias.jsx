@@ -19,7 +19,7 @@ const PART_ICON = {
 
 const todayBR = () => new Date(Date.now() - 3 * 3600 * 1000).toISOString().slice(0, 10);
 const emptyParts = () => Object.fromEntries(PART_TYPES.map((p) => [p.key, [{ name: "", serial: "" }]]));
-const emptyForm = (serial = "") => ({ id: null, serial, model: "", nfe: "", startDate: todayBR(), months: 36, published: false, lookupCode: "", parts: emptyParts() });
+const emptyForm = (serial = "") => ({ id: null, serial, model: "", nfe: "", startDate: todayBR(), months: 36, published: false, parts: emptyParts() });
 
 function fromRecord(rec) {
   const parts = emptyParts();
@@ -30,7 +30,7 @@ function fromRecord(rec) {
   }
   for (const k of Object.keys(grouped)) parts[k] = grouped[k];
   return {
-    id: rec.id, serial: rec.serial_number, model: rec.model, nfe: rec.nfe_number || "", lookupCode: rec.public_access_code,
+    id: rec.id, serial: rec.serial_number, model: rec.model, nfe: rec.nfe_number || "",
     startDate: rec.warranty_start_date, months: rec.warranty_months, published: !!rec.published, parts,
   };
 }
@@ -164,15 +164,6 @@ function Panel({ onLogout }) {
 
   const cancel = () => { setForm(null); setSearchSerial(""); };
 
-  const copyLookupCode = async () => {
-    try {
-      await navigator.clipboard.writeText(form.lookupCode);
-      showToast("Código de acesso copiado.");
-    } catch {
-      showToast("Não foi possível copiar. Selecione e copie o código manualmente.");
-    }
-  };
-
   const save = async (publish) => {
     if (busy || !form) return;
     const { error, payload } = buildPayload(form, publish);
@@ -294,21 +285,6 @@ function Panel({ onLogout }) {
                   </div>
                 </div>
               </div>
-            </section>
-
-            {/* CÓDIGO PRIVADO PARA CONSULTA PÚBLICA */}
-            <section className="g-card">
-              <h2>Código de acesso para o cliente</h2>
-              <p className="g-sub">Compartilhe este código com o cliente junto do número de série. Ele será solicitado na consulta pública.</p>
-              {form.lookupCode ? (
-                <div className="g-access-code">
-                  <code>{form.lookupCode}</code>
-                  <button type="button" className="btn btn--ghost adm-sm" onClick={copyLookupCode}>Copiar código</button>
-                </div>
-              ) : (
-                <p className="g-sub">O código será gerado automaticamente ao salvar o equipamento.</p>
-              )}
-              <small className="g-access-code__note">A consulta pública só estará disponível quando o equipamento estiver publicado.</small>
             </section>
 
             {/* COMPONENTES */}
