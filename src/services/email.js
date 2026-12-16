@@ -1,4 +1,4 @@
-/* Contato ainda usa o backend Node. O chamado técnico vai para a Edge Function do Supabase. */
+/* Chamado técnico, contato e denúncias usam Edge Functions do Supabase. */
 import { supabase } from "./supabase";
 
 export const API_URL = (import.meta.env.VITE_API_URL || "http://localhost:5000").replace(/\/+$/, "");
@@ -41,9 +41,25 @@ async function post(path, body, asJson) {
   return data;
 }
 
-/* Contato → JSON */
-export function sendContactForm({ nome, email, assunto, mensagem }) {
-  return post("/api/contato", { nome, email, assunto, mensagem }, true);
+/* Contato → Edge Function do Supabase. */
+export async function sendContactForm({ nome, email, assunto, mensagem }) {
+  const body = {
+    nome: String(nome ?? "").trim(),
+    email: String(email ?? "").trim(),
+    assunto: String(assunto ?? "").trim(),
+    mensagem: String(mensagem ?? "").trim(),
+  };
+
+  const { data, error } = await supabase.functions.invoke("contato", { body });
+  if (error) {
+    const payload = await readFunctionError(error);
+    throw new ApiError(payload.message || "Não foi possível enviar agora.", {
+      status: payload.status || 502,
+      fieldErrors: payload.errors,
+    });
+  }
+  if (!data?.ok) throw new ApiError("Não foi possível enviar agora.", { status: 502 });
+  return data;
 }
 
 const MAX_CHAMADO_ANEXO = 4 * 1024 * 1024;
