@@ -89,7 +89,7 @@ export function denunciaEmail(d, protocolo, file) {
   return {
     subject: oneLine(`[Denúncia ${protocolo}] ${d.category}`),
     replyTo: isAnonymous ? undefined : d.email,
-    to: "denuncia@fulltechequipamentos.com.br", // E-mail específico para denúncias
+    to: "denuncias@fulltechequipamentos.com.br", // E-mail específico para denúncias
     text,
     html,
     attachments: file

@@ -1,7 +1,7 @@
 import "jsr:@supabase/functions-js/edge-runtime.d.ts";
 import { createClient } from "npm:@supabase/supabase-js@2";
 
-const DESTINO = "denuncia@fulltechequipamentos.com.br";
+const DESTINO = "denuncias@fulltechequipamentos.com.br";
 const MAX_ANEXO = 5 * 1024 * 1024;
 const MAX_TENTATIVAS = 3;
 const EXTENSOES = new Set(["png", "jpg", "jpeg", "pdf", "zip", "rar"]);
