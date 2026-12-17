@@ -195,17 +195,6 @@ export default function ConsultaGarantia() {
                     >
                       {loading ? "Consultando..." : "CONSULTAR EQUIPAMENTO"}
                     </button>
-                    <a
-                      href="/termos.pdf"
-                      download="Certificado-de-Garantia-Fulltech.pdf"
-                      className="btn warranty-download-btn"
-                    >
-                      <DownloadIcon size={16} />
-                      <span className="warranty-download-label">
-                        <span>Baixar Termo de</span>
-                        <span>Garantia</span>
-                      </span>
-                    </a>
                   </div>
                 </form>
               </div>
@@ -220,6 +209,16 @@ export default function ConsultaGarantia() {
                 <p>
                   Acesse e consulte nosso Certificado de Garantia.
                 </p>
+                <div className="warranty-certificate-actions">
+                  <a
+                    href="/termos.pdf"
+                    download="Certificado-de-Garantia-Fulltech.pdf"
+                    className="btn warranty-download-btn"
+                  >
+                    <DownloadIcon size={16} />
+                    <span className="warranty-download-label">Baixar Termo de Garantia</span>
+                  </a>
+                </div>
               </div>
               </>
             ) : (
