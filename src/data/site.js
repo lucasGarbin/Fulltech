@@ -28,7 +28,7 @@ export const COMPANY = {
 export const NAV = [
   { label: "Início", href: "#inicio" },
   { label: "Produtos", href: "#produtos" },
-  { label: "Catálogos", href: CATALOG_URL },
+  { label: "Catálogos", href: "#catalogo" },
   { label: "Serviços", href: "#servicos" },
   { label: "Suporte", href: "#suporte" },
   { label: "Contato", href: "#contato" },
