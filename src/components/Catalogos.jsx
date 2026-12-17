@@ -18,8 +18,8 @@ function CatalogoLink({ item }) {
 }
 
 export default function Catalogos({ showCatalogPageLink = true, showCategoryLinks = true }) {
-  const { categorias, error } = useCatalogos({ fallback: DEFAULT_CATEGORIAS });
-  const list = categorias ?? DEFAULT_CATEGORIAS;
+  const { categorias, error, loading } = useCatalogos({ fallback: DEFAULT_CATEGORIAS });
+  const list = categorias ?? [];
 
   /* null = fechado | "all" = todos | id = só essa categoria */
   const [view, setView] = useState(null);
@@ -50,7 +50,7 @@ export default function Catalogos({ showCatalogPageLink = true, showCategoryLink
           )}
         </div>
 
-        <div className="catalog-grid">
+        <div className="catalog-grid" aria-busy={loading}>
           {list.map((c) => {
             const { Icon } = getIcon(c.icone);
             const isActive = view === c.id;

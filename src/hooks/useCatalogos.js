@@ -1,14 +1,15 @@
 import { useCallback, useEffect, useState } from "react";
 import { listCatalogos, errorText } from "../services/catalogos";
 
-/* categorias === null → a carregar. Em caso de erro usa `fallback` (ou lista vazia). */
+/* categorias === null → a carregar. Usa `fallback` apenas após resposta vazia ou erro. */
 export default function useCatalogos({ fallback } = {}) {
   const [categorias, setCategorias] = useState(null);
   const [error, setError] = useState("");
 
   const reload = useCallback(async () => {
     try {
-      setCategorias(await listCatalogos());
+      const result = await listCatalogos();
+      setCategorias(result.length > 0 ? result : fallback ?? []);
       setError("");
     } catch (err) {
       setError(errorText(err));

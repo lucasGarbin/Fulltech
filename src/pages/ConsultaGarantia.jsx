@@ -2,7 +2,7 @@ import { useState, useEffect } from "react";
 import { getWarrantyBySerial } from "../services/warranties";
 import {
   AlertIcon, BoardIcon, CaseIcon, CheckIcon, CpuIcon, DesktopIcon, DiscIcon, DotsIcon,
-  DriveIcon, GpuIcon, MemoryIcon, PowerIcon, SearchIcon, ShieldIcon, SsdIcon, WifiIcon,
+  DownloadIcon, DriveIcon, GpuIcon, MemoryIcon, PowerIcon, SearchIcon, ShieldIcon, SsdIcon, WifiIcon,
 } from "../components/ui/Icons";
 import Header from "../components/Header";
 import Footer from "../components/Footer";
@@ -186,20 +186,23 @@ export default function ConsultaGarantia() {
                     </div>
                   )}
 
-                  <button 
-                    type="submit" 
-                    className="btn btn--accent" 
-                    disabled={loading}
-                    style={{ 
-                      width: "100%", 
-                      marginTop: 20,
-                      padding: "16px",
-                      fontSize: 13,
-                      letterSpacing: ".12em"
-                    }}
-                  >
-                    {loading ? "Consultando..." : "CONSULTAR"}
-                  </button>
+                  <div className="warranty-search-actions">
+                    <button
+                      type="submit"
+                      className="btn btn--accent"
+                      disabled={loading}
+                    >
+                      {loading ? "Consultando..." : "CONSULTAR"}
+                    </button>
+                    <a
+                      href="/termos.pdf"
+                      download="Certificado-de-Garantia-Fulltech.pdf"
+                      className="btn warranty-download-btn"
+                    >
+                      <DownloadIcon size={16} />
+                      Baixar Termo de Garantia
+                    </a>
+                  </div>
                 </form>
               </div>
             ) : (

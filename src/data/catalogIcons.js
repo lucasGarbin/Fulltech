@@ -18,7 +18,7 @@ export const ICONS = {
 };
 export const getIcon = (key) => ICONS[key] || ICONS.desktop;
 
-/* Mostrado enquanto o backend não responde (ou está offline) */
+/* Usado como fallback após resposta vazia ou erro do backend */
 export const DEFAULT_CATEGORIAS = [
   { id: "gamer", nome: "Gamer", descricao: "Computadores de alta performance para jogos e streaming.", icone: "gamepad", catalogos: [] },
   { id: "projetos", nome: "Projetos Especiais", descricao: "Soluções sob medida para licitações e demandas técnicas.", icone: "blueprint", catalogos: [] },
