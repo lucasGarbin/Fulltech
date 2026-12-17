@@ -109,6 +109,7 @@ export default function ConsultaGarantia() {
             </div>
 
             {!result ? (
+              <>
               <div className="warranty-search-card">
                 <h2 style={{ fontSize: 18, fontWeight: 700, color: "var(--text-invert)", marginBottom: 10, textAlign: "center" }}>
                   CONSULTE A GARANTIA DO SEU EQUIPAMENTO
@@ -192,7 +193,7 @@ export default function ConsultaGarantia() {
                       className="btn btn--accent"
                       disabled={loading}
                     >
-                      {loading ? "Consultando..." : "CONSULTAR"}
+                      {loading ? "Consultando..." : "CONSULTAR EQUIPAMENTO"}
                     </button>
                     <a
                       href="/termos.pdf"
@@ -200,11 +201,27 @@ export default function ConsultaGarantia() {
                       className="btn warranty-download-btn"
                     >
                       <DownloadIcon size={16} />
-                      Baixar Termo de Garantia
+                      <span className="warranty-download-label">
+                        <span>Baixar Termo de</span>
+                        <span>Garantia</span>
+                      </span>
                     </a>
                   </div>
                 </form>
               </div>
+              <div className="warranty-certificate-note">
+                <p>
+                  A FULLTECH EQUIPAMENTOS disponibiliza seu Certificado de Garantia para consulta e download,
+                  reunindo as condições, os prazos e as orientações para atendimento técnico dos equipamentos comercializados.
+                </p>
+                <p>
+                  Nosso compromisso é oferecer transparência, segurança e suporte aos nossos clientes.
+                </p>
+                <p>
+                  Acesse e consulte nosso Certificado de Garantia.
+                </p>
+              </div>
+              </>
             ) : (
               <div className="warranty-result-public">
                 <div className="warranty-result-cols">
