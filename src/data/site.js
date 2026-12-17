@@ -1,8 +1,7 @@
 /* Configurações globais e dados do site */
 
 export const STORE_URL = "https://shop.fulltechequipamentos.com.br";
-/* TODO: apontar para a página/PDF dos catálogos */
-export const CATALOG_URL = "/catalogos";
+export const CATALOG_URL = "#/catalogos";
 
 export const IMAGES = {
   logo: "/assets/logo.png",
@@ -29,7 +28,7 @@ export const COMPANY = {
 export const NAV = [
   { label: "Início", href: "#inicio" },
   { label: "Produtos", href: "#produtos" },
-  { label: "Catálogos", href: "/catalogos" },
+  { label: "Catálogos", href: CATALOG_URL },
   { label: "Serviços", href: "#servicos" },
   { label: "Suporte", href: "#suporte" },
   { label: "Contato", href: "#contato" },

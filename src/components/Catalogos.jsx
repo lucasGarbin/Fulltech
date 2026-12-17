@@ -1,6 +1,7 @@
 import { useEffect, useState } from "react";
 import { ArrowRightIcon } from "./ui/Icons";
 import { getIcon, DEFAULT_CATEGORIAS } from "../data/catalogIcons";
+import { CATALOG_URL } from "../data/site";
 import useCatalogos from "../hooks/useCatalogos";
 import { fileUrl } from "../services/catalogos";
 
@@ -42,7 +43,7 @@ export default function Catalogos({ showCatalogPageLink = true, showCategoryLink
           </p>
           {error && <p className="catalog-empty" role="alert">Não foi possível carregar os catálogos do Supabase: {error}</p>}
           {showCatalogPageLink && (
-            <a href="/catalogos" className="btn btn--accent">
+            <a href={CATALOG_URL} className="btn btn--accent">
               Ver todos os catálogos<ArrowRightIcon size={15} />
             </a>
           )}
