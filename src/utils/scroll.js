@@ -56,6 +56,14 @@ export function handleAnchorClick(e, href, after) {
 
   /* Âncora (#inicio, #produtos, etc.) */
   if (href.startsWith("#")) {
+    if (href.startsWith("#/")) {
+      if (e) e.preventDefault();
+      navigate(href);
+      if (after) after();
+      window.scrollTo({ top: 0, behavior: "smooth" });
+      return;
+    }
+
     const route = getRouteState();
     if (!route.isHome) {
       if (e) e.preventDefault();

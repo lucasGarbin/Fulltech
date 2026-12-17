@@ -4,6 +4,7 @@ import { getIcon, DEFAULT_CATEGORIAS } from "../data/catalogIcons";
 import { CATALOG_URL } from "../data/site";
 import useCatalogos from "../hooks/useCatalogos";
 import { fileUrl } from "../services/catalogos";
+import { handleAnchorClick } from "../utils/scroll";
 
 function CatalogoLink({ item }) {
   const href = fileUrl(item.arquivo) || item.url;
@@ -43,7 +44,7 @@ export default function Catalogos({ showCatalogPageLink = true, showCategoryLink
           </p>
           {error && <p className="catalog-empty" role="alert">Não foi possível carregar os catálogos do Supabase: {error}</p>}
           {showCatalogPageLink && (
-            <a href={CATALOG_URL} className="btn btn--accent">
+            <a href={CATALOG_URL} className="btn btn--accent" onClick={(e) => handleAnchorClick(e, CATALOG_URL)}>
               Ver todos os catálogos<ArrowRightIcon size={15} />
             </a>
           )}
